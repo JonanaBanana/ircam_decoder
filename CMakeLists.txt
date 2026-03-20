@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(h264_decoder)
+project(ircam_decoder)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -17,22 +17,22 @@ pkg_check_modules(AVUTIL   REQUIRED IMPORTED_TARGET libavutil)
 pkg_check_modules(SWSCALE  REQUIRED IMPORTED_TARGET libswscale)
 
 # ---- Decoder node ----------------------------------------------------------
-add_executable(h264_decoder src/decode_node.cpp)
-target_include_directories(h264_decoder PRIVATE
+add_executable(ircam_decoder src/decode_node.cpp)
+target_include_directories(ircam_decoder PRIVATE
   ${AVCODEC_INCLUDE_DIRS}
   ${AVUTIL_INCLUDE_DIRS}
   ${SWSCALE_INCLUDE_DIRS}
 )
-ament_target_dependencies(h264_decoder
+ament_target_dependencies(ircam_decoder
   rclcpp
   sensor_msgs
 )
-target_link_libraries(h264_decoder
+target_link_libraries(ircam_decoder
   PkgConfig::AVCODEC
   PkgConfig::AVUTIL
   PkgConfig::SWSCALE
 )
-install(TARGETS h264_decoder
+install(TARGETS ircam_decoder
   DESTINATION lib/${PROJECT_NAME}
 )
 
